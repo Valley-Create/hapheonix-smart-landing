@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הפניקס smart | זקוקים לטיפול מיוחד?</title>
+<style>
+  @font-face{font-family:"Ploni DL";src:url("fonts/ploni-regular-aaa.otf") format("opentype");font-weight:400}
+  @font-face{font-family:"Ploni DL";src:url("fonts/ploni-medium-aaa.otf") format("opentype");font-weight:500}
+  @font-face{font-family:"Ploni DL";src:url("fonts/ploni-demibold-aaa.otf") format("opentype");font-weight:600}
+  @font-face{font-family:"Ploni DL";src:url("fonts/ploni-bold-aaa.otf") format("opentype");font-weight:700}
+
+  :root{
+    --navy:#111c3f; --purple:#7178ff; --green:#2ee3c0; --soft:#f8f8ff;
+    --grey:#888d9f; --med:#6b6e77; --line:#f0f0f1; --dark:#333; --border:#b8bbc5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#fff}
+  body{font-family:"Ploni DL",sans-serif;color:var(--navy);direction:rtl;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  img{display:block;max-width:none}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+  /* fixed 1440 desktop canvas from the Figma node, scaled down on smaller screens */
+  .page{position:relative;width:1440px;height:2232px;margin:0 auto;transform-origin:top center}
+  .abs{position:absolute}
+
+  /* ---------- nav ---------- */
+  .nav{position:absolute;left:0;top:0;width:1440px;height:100px}
+  .nav .logo{position:absolute;right:110px;top:20px;width:121.69px;height:60px}
+
+  /* ---------- hero (3:3955 / 3:3957) ---------- */
+  .tag-new{position:absolute;left:413px;top:0;height:56px;width:120px;background:var(--purple);border-radius:6px;display:flex;align-items:center;justify-content:center;padding:10px 20px}
+  .tag-new span{font:700 36px/1 "Ploni DL";color:#fff;white-space:nowrap}
+  .h-title{position:absolute;left:0;top:71px;width:533px;font:500 60px/1 "Ploni DL";color:var(--navy);text-align:right}
+  .h-title p{white-space:nowrap}
+  .h-sub{position:absolute;left:0;top:266px;width:533px;font:500 32px/1 "Ploni DL";color:var(--navy);text-align:right;white-space:nowrap}
+  .cta{position:absolute;display:flex;align-items:center;justify-content:center;height:60px;background:var(--green);border-radius:200px;font:600 22px/1 "Ploni DL";color:var(--navy);overflow:hidden;isolation:isolate;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,color .4s}
+  .cta::before{content:"";position:absolute;inset:0;background:var(--navy);border-radius:inherit;transform:translateX(101%);transition:transform .55s cubic-bezier(.2,.8,.2,1);z-index:-1}
+  .cta:hover{color:var(--green);transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(46,227,192,.9)}
+  .cta:hover::before{transform:translateX(0)}
+  .cta:active{transform:scale(.98)}
+  .disclaimer{position:absolute;left:110px;top:476px;width:1220px;font:400 14px/16px "Ploni DL";color:var(--grey);text-align:right}
+
+  .pets-box{position:absolute;left:-47px;top:0;width:825px;height:426px}
+  .frame-svg{position:absolute;left:82.27px;top:74.84px;width:503.73px;height:296.15px}
+  .frame-svg img{position:absolute;left:0;top:-0.95%;width:100%;height:101.9%}
+  .floor-outer{position:absolute;left:49px;top:284.76px;width:731px;height:113.4px;display:flex;align-items:center;justify-content:center}
+  .floor-rot{flex:none;transform:scaleY(-1) rotate(90deg)}
+  .floor-box{position:relative;width:113.4px;height:731px}
+  .floor-box img{position:absolute;left:0;right:0;top:6.52%;bottom:2.07%;width:100%;height:91.41%}
+  .pet-cat{position:absolute;left:121px;top:-1px;width:179px;height:342px;overflow:hidden;pointer-events:none}
+  .pet-cat img{position:absolute;left:0;top:-19.94%;width:298.23%;height:155.69%}
+  .pet-group{position:absolute;left:279px;top:16px;width:433px;height:364px;overflow:hidden;pointer-events:none}
+  .pet-group img{position:absolute;left:-13.93%;top:-18.53%;width:127.87%;height:118.53%}
+  /* first pet: Magnific loop video, same footprint as the cut-out; white background blends away */
+  .pets-box > *:not(.hero-loop){display:none}
+  .pet-group .pet-first{position:absolute;left:12.89px;top:25.72px;width:145.3px;height:252.88px;object-fit:cover;mix-blend-mode:multiply;pointer-events:none}
+
+  /* ---------- why us (3:3973) ---------- */
+  .card{position:absolute;top:896px;width:389.33px;height:160px;background:var(--soft);border-radius:6px;box-shadow:0 1px 1px #6c6c6c1f;transform-style:preserve-3d;transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(var(--lift,0px));transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,background .5s}
+  .card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;border-radius:6px 6px 0 0;background:linear-gradient(90deg,var(--purple),var(--green));transform:scaleX(0);transform-origin:right center;transition:transform .7s cubic-bezier(.2,.8,.2,1);z-index:2}
+  .card::after{content:"";position:absolute;inset:0;border-radius:6px;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(113,120,255,.2),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+  .card:hover{--lift:-8px;background:#fff;box-shadow:0 34px 50px -30px rgba(17,28,63,.5),0 0 0 1px rgba(113,120,255,.2)}
+  .card:hover::before{transform:scaleX(1)}
+  .card:hover::after{opacity:1}
+  .card .txt{position:absolute;left:32px;top:80px;width:325.33px;font:500 24px/1 "Ploni DL";color:var(--navy);text-align:center;z-index:2;transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s}
+  .card:hover .txt{transform:translateY(-3px);color:#3b3f9e}
+  .card .txt p{white-space:nowrap}
+  .card .ico{position:absolute;top:-72px;width:160px;height:160px;z-index:2;transition:transform .9s cubic-bezier(.34,1.56,.64,1)}
+  .card:hover .ico{transform:translateY(-12px) scale(1.08) rotate(-5deg)}
+
+  /* ---------- process (3:3987) ---------- */
+  .process-bg{position:absolute;left:0;top:1136px;width:1440px;height:306px;background:var(--soft)}
+  .proc-item{position:absolute;top:1196px;width:180px;height:186px}
+  .proc-item .icon{position:absolute;top:0;width:120px;height:120px}
+  .proc-item .txt{position:absolute;top:136px;text-align:center;white-space:nowrap}
+  .proc-item .t{font:600 22px/1 "Ploni DL";color:var(--navy)}
+  .proc-item .s{font:400 18px/22px "Ploni DL";color:var(--med);margin-top:6px}
+  .proc-item .icon{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+  .proc-item:hover .icon{transform:translateY(-10px) rotate(-6deg) scale(1.06)}
+  .arrow{position:absolute;top:1281.5px;width:25px;height:15px}
+
+  /* ---------- contact + FAQ (3:4009) ---------- */
+  .contact{position:absolute;left:120px;top:1522px;width:455px;height:487px;background:var(--soft);border-radius:6px;box-shadow:0 1px 1px #6c6c6c1f}
+  .contact .head{position:absolute;left:30px;top:107.5px;width:395px;text-align:center;font:500 28px/33px "Ploni DL";color:var(--navy)}
+  .contact .phone{position:absolute;left:30px;top:213.5px;width:395px;text-align:center}
+  .contact .phone .m{font:600 20px/24px "Ploni DL";color:var(--navy)}
+  .contact .phone .n{font:400 16px/20px "Ploni DL";color:var(--navy);direction:ltr;margin-top:0}
+  .btn-call{position:absolute;left:138px;top:271.5px;width:179px;height:44px;background:#fff;border:1px solid var(--border);border-radius:200px;display:flex;align-items:center;justify-content:center;gap:8px;font:700 16px/1 "Ploni DL";color:var(--navy);transition:background .3s,color .3s,border-color .3s}
+  .btn-call:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .btn-call:hover img{filter:brightness(0) invert(1);animation:ring .7s ease}
+  @keyframes ring{20%{rotate:-18deg}40%{rotate:14deg}60%{rotate:-9deg}80%{rotate:4deg}100%{rotate:0deg}}
+  .btn-call img{width:24px;height:24px}
+  .social{position:absolute;left:30px;top:355.5px;width:395px;height:24px}
+  .social a{position:absolute;top:0;width:24px;height:24px;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+  .social a:hover{transform:translateY(-4px) rotate(-10deg) scale(1.2)}
+  .social img{width:24px;height:24px}
+
+  .faq{position:absolute;left:700px;top:1522px;width:620px}
+  .faq h2{font:600 48px/57px "Ploni DL";color:var(--navy);text-align:right}
+  .faq .sub{font:500 32px/1 "Ploni DL";color:var(--navy);text-align:right;margin-top:8px;white-space:nowrap}
+  .qa{position:absolute;left:-85px;top:137px;width:705px}
+  .qa-item{border-top:1px solid var(--line);margin:0}
+  .qa-item:last-child{border-bottom:1px solid var(--line)}
+  .qa-item summary{list-style:none;display:flex;align-items:center;justify-content:flex-end;gap:8px;height:49px;padding:0 14px;cursor:pointer;font:500 18px/22px "Ploni DL";color:var(--dark);transition:color .25s}
+  .qa-item summary::-webkit-details-marker{display:none}
+  .qa-item summary:hover{color:var(--purple)}
+  .qa-item summary img{width:18px;height:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+  .qa-item summary:hover img{scale:1.25}
+  .qa-item[open] summary img{transform:rotate(45deg)}
+  .qa-item[open] .ans{animation:ansIn .4s cubic-bezier(.2,.8,.2,1)}
+  .qa-item summary:focus-visible,.cta:focus-visible,.btn-call:focus-visible,.social a:focus-visible,.card:focus-visible{outline:2px solid var(--green);outline-offset:4px}
+  .btn-call:active{transform:scale(.98);transition:transform .15s}
+  .social a:active{transform:scale(.92)}
+  @keyframes ansIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+  .qa-item .ans{padding:0 14px 16px;font:400 16px/1.6 "Ploni DL";color:var(--med);text-align:right}
+
+  /* ---------- footer (3:4032) ---------- */
+  .footer{position:absolute;left:0;top:2089px;width:1440px;height:143px;background:var(--navy)}
+  .footer .legal{position:absolute;left:373px;top:28px;width:360px;font:500 14px/1.5 "Ploni DL";color:#fff;text-align:right}
+  .footer .legal p{opacity:.6;margin-bottom:7px}
+  .footer .legal p:last-child{margin-bottom:0}
+  .footer .divider{position:absolute;left:793px;top:23px;width:1px;height:97px;background:rgba(255,255,255,.23)}
+  .footer .co{position:absolute;left:854px;top:52px;width:213px;height:40px;overflow:hidden;color:#fff;font:400 14px/1.4 "Ploni DL";text-align:right;white-space:nowrap}
+  .footer .co img{position:absolute;right:0;top:0;width:41px;height:40px}
+  .footer .co .addr{position:absolute;right:58px;top:4px}
+
+  /* ---------- motion ---------- */
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .reveal{opacity:0;translate:0 24px;transition:opacity .9s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;translate:0 0}
+
+  /* ---------- process micro-animations: hover only, at rest nothing moves ---------- */
+  .heart{transform-box:fill-box;transform-origin:50% 50%}
+  .gavel{transform-box:view-box;transform-origin:78px 80px}
+  .block{transform-box:fill-box;transform-origin:50% 100%}
+  .hand,.thumb{transform-box:fill-box;transform-origin:50% 100%}
+  .coinA,.coinB{transform-box:fill-box;transform-origin:50% 50%}
+  .proc-item:hover .heart{animation:heartbeat 1.4s ease-in-out infinite}
+  .proc-item:hover .gavel{animation:hammer 1.3s infinite}
+  .proc-item:hover .block{animation:thud 1.3s infinite}
+  .proc-item:hover .hand,.proc-item:hover .thumb{animation:handMove 2.2s infinite .45s}
+  .proc-item:hover .coinA{animation:coinIn .45s both,coinLoop 2.2s .45s infinite}
+  .proc-item:hover .coinB{animation:coinInB .45s .08s both,coinLoopB 2.2s .53s infinite}
+  @keyframes heartbeat{0%,100%{transform:scale(1)}8%{transform:scale(1.14)}16%{transform:scale(1)}26%{transform:scale(1.09)}38%{transform:scale(1)}}
+  /* hammer: lifts up a touch (anticipation), drives down fast, stops on the coaster, rebounds */
+  @keyframes hammer{
+    0%{transform:rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    22%{transform:rotate(12deg);animation-timing-function:cubic-bezier(.7,0,1,1)}
+    30%{transform:rotate(-20deg);animation-timing-function:cubic-bezier(.3,0,.6,1)}
+    38%{transform:rotate(-20deg);animation-timing-function:cubic-bezier(.4,0,.2,1)}
+    62%,100%{transform:rotate(0deg)}
+  }
+  @keyframes thud{0%,28%{transform:scale(1,1)}31%{transform:scale(1.06,.9)}38%,100%{transform:scale(1,1)}}
+  /* hand: dips in anticipation, springs up slightly */
+  @keyframes handMove{
+    0%{transform:translateY(0);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    12%{transform:translateY(3px);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    22%{transform:translateY(-8px);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+    42%{transform:translateY(0)}
+    100%{transform:translateY(0)}
+  }
+  /* coins: fall into the open hand, the hand springs, coins pop up with ease-out and fall back */
+  /* coins fall flat onto the palm once, then loop: palm lowers, swiftly lifts, coins swoosh off and ease back down */
+  @keyframes coinIn{
+    0%{transform:translate(0,0) rotate(-14deg);animation-timing-function:cubic-bezier(.5,0,1,1)}
+    100%{transform:translate(0,14px) rotate(0deg)}
+  }
+  @keyframes coinInB{
+    0%{transform:translate(-4px,-2px) rotate(-10deg);animation-timing-function:cubic-bezier(.5,0,1,1)}
+    100%{transform:translate(-6px,12px) rotate(0deg)}
+  }
+  @keyframes coinLoop{
+    0%{transform:translate(0,14px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    12%{transform:translate(0,17px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    22%{transform:translate(0,6px) rotate(0deg);animation-timing-function:cubic-bezier(.1,.7,.3,1)}
+    40%{transform:translate(0,-44px) rotate(-10deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+    66%{transform:translate(0,14px) rotate(0deg)}
+    100%{transform:translate(0,14px) rotate(0deg)}
+  }
+  @keyframes coinLoopB{
+    0%{transform:translate(-6px,12px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    12%{transform:translate(-6px,15px) rotate(0deg);animation-timing-function:cubic-bezier(.45,0,.55,1)}
+    22%{transform:translate(-6px,4px) rotate(0deg);animation-timing-function:cubic-bezier(.1,.7,.3,1)}
+    40%{transform:translate(-6px,-48px) rotate(8deg);animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+    66%{transform:translate(-6px,12px) rotate(0deg)}
+    100%{transform:translate(-6px,12px) rotate(0deg)}
+  }
+  /* hero entrance: every piece enters the same way (scale down from big, spring settle), staggered quickly */
+  .h-title,.h-sub,.cta{transform-origin:50% 50%;animation:heroIn .6s cubic-bezier(.3,.6,.4,1) backwards}
+  .tag-new{transform-origin:50% 50%;animation:stampIn .5s cubic-bezier(.3,.7,.3,1) backwards,tagWobble 4s 1.2s infinite}
+  @keyframes stampIn{
+    0%{opacity:0;transform:scale(1.9) rotate(-6deg)}
+    40%{opacity:1;transform:scale(.92) rotate(2deg)}
+    70%{transform:scale(1.04) rotate(-1deg)}
+    100%{opacity:1;transform:none}
+  }
+  @keyframes tagWobble{
+    0%,84%{transform:none}
+    88%{transform:scale(1.12) rotate(-7deg)}
+    91%{transform:scale(1.12) rotate(6deg)}
+    94%{transform:scale(1.1) rotate(-4deg)}
+    97%{transform:scale(1.04) rotate(2deg)}
+    100%{transform:none}
+  }
+  /* "עלינו!" pops with a light streak sweeping across, every few seconds */
+  .word-pop{display:inline-block;transform-origin:50% 60%;color:transparent;
+    background:linear-gradient(100deg,var(--navy) 40%,#fff 50%,var(--navy) 60%) 100% 0/300% 100% no-repeat;
+    -webkit-background-clip:text;background-clip:text;
+    animation:wordPop 4s ease-in-out 1.6s infinite,streakSweep 4s 1.6s infinite}
+  @keyframes wordPop{
+    0%,80%{transform:scale(1)}
+    86%{transform:scale(1.14)}
+    92%{transform:scale(.98)}
+    96%{transform:scale(1.03)}
+    100%{transform:scale(1)}
+  }
+  @keyframes streakSweep{
+    0%{background-position:100% 0}
+    14%,100%{background-position:0% 0}
+  }
+  .h-title{animation-delay:.1s}
+  .h-sub{animation-delay:.18s}
+  .cta{animation-delay:.26s}
+  @keyframes heroIn{
+    0%{opacity:0;transform:scale(2.2)}
+    70%{opacity:1;transform:scale(.97)}
+    100%{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;translate:none}}
+</style>
+</head>
+<body>
+<main class="page" id="page">
+
+  <!-- NAV (3:3956) -->
+  <header class="nav">
+    <img class="logo" src="assets/logo-smart.svg" alt="הפניקס smart">
+  </header>
+
+  <!-- HERO (3:3957) -->
+  <section class="abs" style="left:0;top:100px;width:1440px;height:588px">
+
+    <!-- pets artwork (3:3968) -->
+    <div class="pets-box"><video class="hero-loop" autoplay muted loop playsinline aria-hidden="true" style="position:absolute;left:0;top:0;width:825px;height:426px;object-fit:contain;mix-blend-mode:multiply;pointer-events:none"><source src="assets/hero-loop-white.webm" type="video/webm"><source src="assets/hero-loop-white.mp4" type="video/mp4"></video>
+      <div class="frame-svg"><img src="assets/frame-outline.svg" alt=""></div>
+      <div class="floor-outer"><div class="floor-rot"><div class="floor-box"><img src="assets/floor.svg" alt=""></div></div></div>
+      <div class="pet-cat"><img src="assets/pets-main.png" alt="" draggable="false"></div>
+      <div class="pet-group"><img src="assets/pets-alt-no-first.png" alt="" draggable="false"><video class="pet-first" autoplay muted loop playsinline aria-hidden="true"><source src="assets/pet-first-loop.webm" type="video/webm"><source src="assets/pet-first-loop.mp4" type="video/mp4"></video></div>
+    </div>
+
+    <!-- copy block (3:3960) -->
+    <div class="abs" style="left:778.18px;top:0;width:551.82px;height:476px">
+      <div class="abs" style="left:18.82px;top:47px;width:533px;height:298px">
+        <div class="tag-new"><span>חדש!</span></div>
+        <div class="h-title">
+          <p>זקוקים לטיפול מיוחד?</p>
+          <p>התשלום בביה״ח -<br><span class="word-pop">עלינו!</span></p>
+        </div>
+        <p class="h-sub">לכלב שלכם מגיע הטיפול הכי smart שיש</p>
+      </div>
+      <a href="#join" class="cta" style="left:351.82px;top:369px;width:200px">להצטרפות</a>
+    </div>
+
+    <p class="disclaimer">בלחיצה נעביר אותך לחיבור מאובטח של חשבון הבנק באמצעות Open Finance. החיבור בגישת צפייה בלבד, השירות ללא עלות וניתן לביטול בכל עת, השירות ניתן על ידי Open Finance, הפניקס אינה בעלת רישיון לעסוק בבנקאות פתוחה. קבלת שירותי התזכורות כפופה לאישור תנאי השימוש ולמדיניות הפרטיות של Open Finance. האמור אינו מהווה התחייבות להשגת תשואה כלשהי.</p>
+  </section>
+
+  <!-- WHY US (3:3973) -->
+  <section class="abs" style="left:0;top:688px;width:1440px;height:448px">
+    <div class="abs" style="left:120px;top:40px;width:1200px;text-align:center">
+      <p class="reveal" style="font:600 48px/1 'Ploni DL';color:var(--navy)">הם סומכים עליך שתדאג לטיפול הטוב ביותר בשבילם</p>
+      <p class="reveal" style="font:500 32px/1 'Ploni DL';color:var(--navy);margin-top:8px;transition-delay:.1s">תסמוך עלינו עם הכיסוי הטוב ביותר</p>
+    </div>
+
+    <article class="card reveal" style="left:120px;top:208px" tabindex="0">
+      <div class="ico" style="left:114.5px"><img src="assets/first-aid-kit.svg" alt="" style="position:absolute;left:21.2px;top:34px;width:117.58px;height:92.5px"></div>
+      <div class="txt"><p>בוחרים כל וטרינר</p><p>או מומחה שרוצים</p></div>
+    </article>
+
+    <article class="card reveal" style="left:525.33px;top:208px;transition-delay:.12s" tabindex="0">
+      <div class="ico" style="left:114.67px">
+        <img src="assets/pet-policy.svg" alt="" style="position:absolute;left:38px;top:30px;width:85.34px;height:100px">
+      </div>
+      <div class="txt"><p>צד ג’ הכי גבוה בשוק</p></div>
+    </article>
+
+    <article class="card reveal" style="left:930.67px;top:208px;transition-delay:.24s" tabindex="0">
+      <div class="ico" style="left:109.67px">
+        <div style="position:absolute;left:0;top:0;width:160px;height:160px;display:flex;align-items:center;justify-content:center">
+          <div style="position:relative;width:80.6px;height:100px">
+            <img src="assets/savings-gemel.svg" alt="" style="position:absolute;left:16.72px;top:0;width:63.94px;height:91.8px">
+            <img src="assets/isolation-mode.svg" alt="" style="position:absolute;left:0;top:61.35px;width:41.32px;height:38.79px">
+          </div>
+        </div>
+      </div>
+      <div class="txt"><p>השתתפות עצמית קבועה והכי<br>נמוכה בשוק ₪250</p></div>
+    </article>
+  </section>
+
+  <!-- PROCESS (3:3987) -->
+  <div class="process-bg"></div>
+  <div class="abs" style="left:931px;top:1196px;width:389px;text-align:right">
+    <p class="reveal" style="font:600 48px/1 'Ploni DL';color:var(--navy)">תהליך תביעה מהיר</p>
+    <p class="reveal" style="font:500 32px/1 'Ploni DL';color:var(--navy);margin-top:8px">כדי שתוכלו להתרכז בדברים</p>
+    <p class="reveal" style="font:500 32px/1 'Ploni DL';color:var(--navy);margin-top:0">החשובים באמת</p>
+  </div>
+
+  <!-- step 1 (right-most): טפלו בחיית המחמד -->
+  <div class="proc-item" style="left:607px;width:206px">
+    <div class="icon" style="left:43px"><svg width="108.229" height="81.531" viewBox="0 0 108.229 81.531" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:6.68px;top:17.48px;overflow:visible">
+<g id="hi-Group 443">
+<path id="hi-Vector 1546" class="heart" d="M72.6432 13.9213C60.2892 0.465613 42.7711 9.40605 37.1755 14.9368C33.5721 9.66943 19.2612 0.701951 5.82414 13.7476C-12.5015 31.5394 21.6163 55.0564 32.352 65.1896C42.6696 60.7172 83.6728 34.4856 72.6432 13.9213Z" fill="url(#hi-paint0_linear_0_267)"/>
+<g id="hi-sthethoscope">
+<path id="hi-Vector 1606" d="M28.5723 43.2694C13.5725 52.2693 13.4207 71.1314 30.0724 77.0194C46.724 82.9073 64.1206 69.6507 66.3284 61.4144" stroke-width="4.5" stroke="url(#hi-paint1_linear_0_267)"/>
+<path id="hi-Vector 1605" d="M55.6997 10.9471C52.1838 13.5265 44.9716 21.392 47.2911 36.0769C49.6106 50.7618 60.9713 59.2379 65.9816 61.1581C70.9919 63.0784 95.5021 50.8459 100.203 33.554C104.872 16.3761 95.4326 10.2412 91.2351 9.63682" stroke-width="4.5" stroke="url(#hi-paint2_linear_0_267)"/>
+<ellipse id="hi-Ellipse 436" cx="91.476" cy="10.2169" rx="4.72192" ry="4.5696" transform="rotate(-8.50611 91.476 10.2169)" fill="url(#hi-paint3_radial_0_267)"/>
+<ellipse id="hi-Ellipse 437" cx="56.1526" cy="10.8793" rx="4.72192" ry="4.5696" transform="rotate(-8.50611 56.1526 10.8793)" fill="url(#hi-paint4_radial_0_267)"/>
+<ellipse id="hi-Ellipse 438" cx="66.1099" cy="60.985" rx="4.72192" ry="4.11264" transform="rotate(-8.50611 66.1099 60.985)" fill="url(#hi-paint5_radial_0_267)"/>
+<circle id="hi-Ellipse 442" cx="28.678" cy="41.8751" r="7.34932" fill="url(#hi-paint6_linear_0_267)"/>
+<circle id="hi-Ellipse 441" cx="28.6785" cy="41.8752" r="4.40959" fill="url(#hi-paint7_radial_0_267)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="hi-paint0_linear_0_267" x1="31.5115" y1="32.7759" x2="7.74094" y2="4.16692" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3A9DC"/>
+<stop offset="1" stop-color="#E6E6FF"/>
+</linearGradient>
+<linearGradient id="hi-paint1_linear_0_267" x1="38.8921" y1="41.7259" x2="44.3095" y2="77.9482" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<linearGradient id="hi-paint2_linear_0_267" x1="71.2371" y1="8.62335" x2="78.8778" y2="59.7106" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="hi-paint3_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 6.24866 -6.45695 6.01487 88.1377 7.32631)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="hi-paint4_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 6.24866 -6.45695 6.01487 52.8143 7.98876)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="hi-paint5_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 5.6238 -6.45695 5.41338 62.7716 58.3835)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<linearGradient id="hi-paint6_linear_0_267" x1="27.5909" y1="34.6066" x2="29.7651" y2="49.1436" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="hi-paint7_radial_0_267" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25.1828 39.5777) rotate(37.5861) scale(8.36951)">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+</defs>
+</svg></div>
+    <div class="txt" style="left:0;width:206px"><p class="t" style="margin:0 17px 0">טפלו בחיית המחמד</p><p class="s">בכל מרפאה או וטרינר שתרצו</p></div>
+  </div>
+  <img class="arrow" src="assets/process-arrow.svg" alt="" style="left:562.5px">
+
+  <!-- step 2: פתחו תביעה בקלות -->
+  <div class="proc-item" style="left:363px">
+    <div class="icon" style="left:30px"><svg width="92.9944" height="100.833" viewBox="0 0 92.9944 100.833" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:19.13px;top:4.1px;overflow:visible">
+<g id="cl-Group 432">
+<g id="cl-gavel" class="gavel">
+<path id="cl-Vector 1595" d="M78.4054 79.3539C72.5549 85.7512 54.646 65.4094 43.5204 50.5697C42.9356 49.7897 42.9687 48.7119 43.5928 47.963L47.5243 43.2443C48.2805 42.3368 49.6303 42.2211 50.524 42.9935C64.4291 55.0108 84.203 73.0145 78.4054 79.3539Z" fill="url(#cl-paint0_linear_0_383)"/>
+<path id="cl-Rectangle 659" class="head" d="M25.8717 45.5831L43.4633 28.4465C43.4633 28.4465 44.3057 26.2267 49.7916 31.9703C57.3011 39.8326 55.7548 40.9249 55.7548 40.9249L38.9646 57.6752L25.8717 45.5831Z" fill="url(#cl-paint1_linear_0_383)"/>
+<g id="cl-Vector 260">
+<path d="M18.9596 45.2057L22.1608 42.11C23.5752 40.7422 25.9374 40.8904 27.4368 42.4409L41.0118 56.4785C42.5113 58.0291 42.5802 60.3948 41.1658 61.7626L37.9646 64.8583C36.5503 66.2261 34.1881 66.0779 32.6887 64.5273L19.1137 50.4898C17.6142 48.9392 17.5453 46.5734 18.9596 45.2057Z" fill="url(#cl-paint2_radial_0_383)"/>
+<path d="M41.9425 26.6922C40.9181 25.6328 40.9464 23.9435 42.0057 22.9191L46.4925 18.5801C47.5519 17.5557 49.2412 17.584 50.2656 18.6433L65.5607 34.4596C66.5852 35.519 66.5569 37.2083 65.4975 38.2327L61.0107 42.5717C59.9514 43.5961 58.2621 43.5678 57.2376 42.5085L56.3776 41.6191L42.8026 27.5815L41.9425 26.6922Z" fill="url(#cl-paint3_radial_0_383)"/>
+</g>
+</g>
+<g class="block"><path id="cl-Vector 1641" d="M4.7175 89.7013L7.12189 80.0837H35.2469C36.0396 84.0471 36.8322 86.6701 37.6249 89.6526C37.8766 90.5995 37.3427 91.5767 36.3917 91.8122C28.0469 93.8786 12.6918 93.4788 5.91381 91.8116C4.98422 91.583 4.48532 90.63 4.7175 89.7013Z" fill="url(#cl-paint4_linear_0_383)"/>
+<ellipse id="cl-Ellipse 335" cx="21.1844" cy="80.0837" rx="14.0625" ry="2.8125" fill="url(#cl-paint5_linear_0_383)"/></g>
+</g>
+<defs>
+<linearGradient id="cl-paint0_linear_0_383" x1="50.274" y1="40.8934" x2="71.74" y2="83.0225" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<linearGradient id="cl-paint1_linear_0_383" x1="35.3128" y1="36.123" x2="47.8051" y2="49.2834" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="cl-paint2_radial_0_383" cx="0" cy="0" r="1" gradientTransform="matrix(35.0699 28.9389 -30.8061 33.5658 23.4811 28.6279)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="cl-paint3_radial_0_383" cx="0" cy="0" r="1" gradientTransform="matrix(35.0699 28.9389 -30.8061 33.5658 23.4811 28.6279)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<linearGradient id="cl-paint4_linear_0_383" x1="49.0501" y1="95.6363" x2="34.0061" y2="62.6882" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8ADDA"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+</linearGradient>
+<linearGradient id="cl-paint5_linear_0_383" x1="18.8046" y1="79.7785" x2="17.9369" y2="75.4071" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3A9DC"/>
+<stop offset="1" stop-color="#E6E6FF"/>
+</linearGradient>
+</defs>
+</svg></div>
+    <div class="txt" style="left:4px;width:172px"><p class="t">פתחו תביעה בקלות</p><p class="s">באתר או בטלפון</p></div>
+  </div>
+  <img class="arrow" src="assets/process-arrow.svg" alt="" style="left:318.5px">
+
+  <!-- step 3: קבלו החזר -->
+  <div class="proc-item" style="left:119px">
+    <div class="icon" style="left:30px"><svg width="83.4976" height="75" viewBox="0 0 83.4976 75" fill="none" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:18px;top:21px;overflow:visible"><defs>
+<linearGradient id="al-paint0_linear_0_288" x1="48.814" y1="59.6936" x2="55.4237" y2="39.5562" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3A9DC"/>
+<stop offset="1" stop-color="#E6E6FF"/>
+</linearGradient>
+<linearGradient id="al-paint1_linear_0_288" x1="-27.191" y1="80.0896" x2="1.05151" y2="7.31964" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8ADDA"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+</linearGradient>
+<linearGradient id="al-paint2_linear_0_288" x1="-27.191" y1="80.0896" x2="1.05151" y2="7.31964" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8ADDA"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+</linearGradient>
+<radialGradient id="al-paint3_radial_0_288" cx="0" cy="0" r="1" gradientTransform="matrix(-16.6458 -10.267 2.09912 19.315 25.3051 37.8037)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="al-paint4_radial_0_288" cx="0" cy="0" r="1" gradientTransform="matrix(34.8095 11.1008 -13.0409 -33.7478 9.38386 23.7596)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA385"/>
+<stop offset="1" stop-color="#FF6836"/>
+</radialGradient>
+<radialGradient id="al-paint5_radial_0_288" cx="0" cy="0" r="1" gradientTransform="matrix(16.2806 -10.7907 -1.42824 19.3711 34.4607 22.211)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="al-paint6_radial_0_288" cx="0" cy="0" r="1" gradientTransform="matrix(-34.4054 12.2017 11.8636 -34.1439 49.8857 7.66863)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFA385"/>
+<stop offset="1" stop-color="#FF6836"/>
+</radialGradient>
+</defs><g class="hand"><path d="M66.4034 54.1827H83.4976V75L20.0694 74.1503C19.4696 74.1503 17.9101 73.8954 16.4706 72.8758C15.0311 71.8562 5.67435 65.087 1.1759 61.8299C-1.71842 58.7547 1.20667 54.8552 4.80287 54.9934C5.67815 55.0271 6.59318 55.2999 7.47373 55.882L18.27 63.5292C19.3972 63.3163 21.1572 63.018 22.7685 62.8162C24.3722 62.6153 25.8287 62.51 26.3672 62.6795C27.1304 62.4221 27.9651 62.1875 28.8441 61.9741C33.7686 60.7787 40.0851 60.2506 43.0115 60.1305C42.6516 58.771 42.8615 57.015 43.0115 56.3069H39.3106H27.7168C22.4693 56.1968 22.3005 47.2846 27.7168 47.3852C32.6515 47.4768 43.8309 47.4009 52.037 47.3872C52.8058 47.3859 53.5486 47.3852 54.2576 47.3852C62.5348 47.3852 65.8036 51.9169 66.4034 54.1827Z" fill="url(#al-paint0_linear_0_288)"/></g><g class="coinA">
+<path id="al-Vector" d="M13.081 19.1596C14.4739 18.3668 16.0534 18.4498 16.6094 19.3456L28.3542 38.2686C28.9102 39.1644 28.2315 40.5328 26.8387 41.3257L24.1932 42.8316C24.1141 42.8767 24.0348 42.9178 23.9546 42.9575C23.9069 42.9886 23.8586 43.0221 23.8091 43.0503C20.7433 44.7955 15.1784 41.2491 11.3793 35.1281C7.58022 29.0071 6.98656 22.6309 10.0524 20.8857C10.1018 20.8575 10.1557 20.8328 10.2069 20.8076C10.2817 20.7591 10.3573 20.7121 10.4364 20.667L13.082 19.1611L13.081 19.1596Z" fill="url(#al-paint3_radial_0_288)"/>
+<path id="al-Vector_2" d="M13.4653 18.9407C10.3995 20.6859 10.9931 27.0622 14.7922 33.1832C18.5913 39.3041 24.1571 42.852 27.2229 41.1068C30.2888 39.3615 29.6951 32.9853 25.896 26.8643C22.097 20.7433 16.532 17.197 13.4662 18.9422L13.4653 18.9407Z" fill="url(#al-paint4_radial_0_288)"/>
+</g><g class="coinB">
+<path id="al-Vector_3" d="M46.0315 3.18848C44.612 2.44036 43.0362 2.57354 42.5116 3.48652L31.4294 22.7726C30.9048 23.6856 31.6305 25.0317 33.05 25.7798L35.7463 27.2008C35.8269 27.2433 35.9076 27.2819 35.9891 27.3191C36.0378 27.3486 36.0873 27.3805 36.1377 27.4071C39.2624 29.0539 44.7013 25.3325 48.286 19.0941C51.8708 12.8556 52.243 6.46402 49.1183 4.81726C49.068 4.7907 49.0133 4.76774 48.9612 4.74416C48.8848 4.69807 48.8076 4.65347 48.7269 4.61097L46.0307 3.18998L46.0315 3.18848Z" fill="url(#al-paint5_radial_0_288)"/>
+<path id="al-Vector_4" d="M45.6395 2.98215C48.7641 4.62891 48.3919 11.0205 44.8071 17.2589C41.2224 23.4974 35.7826 27.2203 32.658 25.5735C29.5333 23.9267 29.9056 17.5351 33.4903 11.2967C37.0751 5.05827 42.514 1.33689 45.6386 2.98365L45.6395 2.98215Z" fill="url(#al-paint6_radial_0_288)"/>
+</g><g class="thumb"><path d="M7.47373 55.882C6.59318 55.2999 5.67815 55.0271 4.80287 54.9934C6.60226 53.6339 8.82327 54.1827 9.72295 54.6075L22.7685 62.8162C21.1572 63.018 19.3972 63.3163 18.27 63.5292L7.47373 55.882Z" fill="url(#al-paint1_linear_0_288)"/><path d="M26.3672 62.6795C25.8287 62.51 24.3722 62.6153 22.7685 62.8162L9.72295 54.6075C10.0229 54.3243 11.0725 52.4833 13.7716 53.7698C18.0257 56.52 22.9509 59.222 28.6164 61.8296L28.8441 61.9741C27.9651 62.1875 27.1304 62.4221 26.3672 62.6795Z" fill="url(#al-paint2_linear_0_288)"/></g></svg></div>
+    <div class="txt" style="left:0;width:179px"><p class="t">קבלו החזר</p><p class="s">בביט או בהעברה בנקאית</p></div>
+  </div>
+
+  <!-- CONTACT (3:4011) -->
+  <aside class="contact reveal">
+    <p class="head">נשמח לדבר בכל<br>דרך שנוחה לך</p>
+    <div class="phone">
+      <p class="m">מוקד השירות של Smart</p>
+      <p class="n">072-258-3161</p>
+    </div>
+    <a href="tel:0722583161" class="btn-call">
+      <span>התחלת שיחה</span><img src="assets/icon-phone.svg" alt="">
+    </a>
+    <div class="social">
+      <a href="#" style="left:151.5px"><img src="assets/icon-instagram.svg" alt="Instagram"></a>
+      <a href="#" style="left:185.5px"><img src="assets/icon-youtube.svg" alt="YouTube"></a>
+      <a href="#" style="left:219.5px"><img src="assets/icon-facebook.svg" alt="Facebook"></a>
+    </div>
+  </aside>
+
+  <!-- FAQ (3:4020) -->
+  <section class="faq reveal">
+    <h2>שאלות נפוצות</h2>
+    <p class="sub">יש לך שאלה? אנחנו כאן כדי לעזור</p>
+    <div class="qa">
+      <details class="qa-item"><summary>איזה חיות מחמד אפשר לבטח בפוליסה?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>איזה חיות מחמד אי אפשר לצרף לביטוח?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>צירפתי את חיית המחמד שלי לביטוח. מתי הכיסוי נכנס לתוקף?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>איך מפעילים את הביטוח?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>באיזה אזורים הפוליסה תקפה?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>עד מתי הביטוח בתוקף?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+      <details class="qa-item"><summary>מהי עלות הביטוח?<img src="assets/icon-plus.svg" alt=""></summary><div class="ans">התשובה תתווסף מהמקור.</div></details>
+    </div>
+  </section>
+
+  <!-- FOOTER (3:4032) -->
+  <footer class="footer">
+    <div class="legal">
+      <p>המחירים וההנחות המפורטים באתר הינם למצטרפים חדשים</p>
+      <p>קבלת המועמד לביטוח בהתאם לתנאי החיתום הנהוגים בהפניקס</p>
+      <p>הכיסוי הביטוחי כפוף לתנאי הפוליסה המלאים וסייגיה כפי שמופיעים באתר הפניקס</p>
+    </div>
+    <div class="divider"></div>
+    <div class="co">
+      <div class="addr">הפניקס חברה לביטוח בע״מ<br>דרך השלום 53 גבעתיים</div>
+      <img src="assets/footer-logo.svg" alt="">
+    </div>
+  </footer>
+
+</main>
+
+<script>
+  // Scale the 1440px canvas down on narrower screens.
+  const page = document.getElementById('page');
+  const fit = () => { const s = Math.min(1, (innerWidth - 0) / 1440); page.style.zoom = s; };
+  fit(); addEventListener('resize', fit);
+
+  // Scroll reveal for elements marked .reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // card tilt + spotlight that follows the cursor
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.card').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty('--rx', ((y / r.height) - .5) * -10 + 'deg');
+      c.style.setProperty('--ry', ((x / r.width) - .5) * 12 + 'deg');
+      c.style.setProperty('--mx', x + 'px');
+      c.style.setProperty('--my', y + 'px');
+    });
+    c.addEventListener('pointerleave', () => { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
+  });
+</script>
+</body>
+</html>

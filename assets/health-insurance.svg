@@ -1,0 +1,48 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="108.229" height="81.531" viewBox="0 0 108.229 81.531" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 443">
+<path id="Vector 1546" d="M72.6432 13.9213C60.2892 0.465613 42.7711 9.40605 37.1755 14.9368C33.5721 9.66943 19.2612 0.701951 5.82414 13.7476C-12.5015 31.5394 21.6163 55.0564 32.352 65.1896C42.6696 60.7172 83.6728 34.4856 72.6432 13.9213Z" fill="url(#paint0_linear_0_267)"/>
+<g id="sthethoscope">
+<path id="Vector 1606" d="M28.5723 43.2694C13.5725 52.2693 13.4207 71.1314 30.0724 77.0194C46.724 82.9073 64.1206 69.6507 66.3284 61.4144" stroke-width="4.5" stroke="url(#paint1_linear_0_267)"/>
+<path id="Vector 1605" d="M55.6997 10.9471C52.1838 13.5265 44.9716 21.392 47.2911 36.0769C49.6106 50.7618 60.9713 59.2379 65.9816 61.1581C70.9919 63.0784 95.5021 50.8459 100.203 33.554C104.872 16.3761 95.4326 10.2412 91.2351 9.63682" stroke-width="4.5" stroke="url(#paint2_linear_0_267)"/>
+<ellipse id="Ellipse 436" cx="91.476" cy="10.2169" rx="4.72192" ry="4.5696" transform="rotate(-8.50611 91.476 10.2169)" fill="url(#paint3_radial_0_267)"/>
+<ellipse id="Ellipse 437" cx="56.1526" cy="10.8793" rx="4.72192" ry="4.5696" transform="rotate(-8.50611 56.1526 10.8793)" fill="url(#paint4_radial_0_267)"/>
+<ellipse id="Ellipse 438" cx="66.1099" cy="60.985" rx="4.72192" ry="4.11264" transform="rotate(-8.50611 66.1099 60.985)" fill="url(#paint5_radial_0_267)"/>
+<circle id="Ellipse 442" cx="28.678" cy="41.8751" r="7.34932" fill="url(#paint6_linear_0_267)"/>
+<circle id="Ellipse 441" cx="28.6785" cy="41.8752" r="4.40959" fill="url(#paint7_radial_0_267)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_267" x1="31.5115" y1="32.7759" x2="7.74094" y2="4.16692" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3A9DC"/>
+<stop offset="1" stop-color="#E6E6FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_267" x1="38.8921" y1="41.7259" x2="44.3095" y2="77.9482" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_267" x1="71.2371" y1="8.62335" x2="78.8778" y2="59.7106" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="paint3_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 6.24866 -6.45695 6.01487 88.1377 7.32631)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint4_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 6.24866 -6.45695 6.01487 52.8143 7.98876)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint5_radial_0_267" cx="0" cy="0" r="1" gradientTransform="matrix(6.21537 5.6238 -6.45695 5.41338 62.7716 58.3835)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<linearGradient id="paint6_linear_0_267" x1="27.5909" y1="34.6066" x2="29.7651" y2="49.1436" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="paint7_radial_0_267" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(25.1828 39.5777) rotate(37.5861) scale(8.36951)">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+</defs>
+</svg>

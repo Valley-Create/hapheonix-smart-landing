@@ -1,0 +1,49 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="85.3387" height="100" viewBox="0 0 85.3387 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 443">
+<path id="Vector 1545" d="M82.5773 23.2741L45.3387 0L3.61338 21.8113C2.17928 22.561 1.16368 23.9314 0.932443 25.5331C-2.95639 52.4677 5.0305 91.1442 30.3359 100C68.681 94.2482 81.6554 53.7934 84.9632 28.2235C85.2189 26.247 84.2674 24.3304 82.5773 23.2741Z" fill="url(#paint0_linear_0_368)"/>
+<path id="Vector 1544" d="M71.2727 27.6691L42.3359 9L10.2124 24.1183C9.03751 24.6712 8.19734 25.7584 8.00545 27.0427C4.93112 47.6192 9.09062 76.4546 31.3317 90C63.9374 79.4511 70.7961 50.8155 73.0677 31.4336C73.243 29.9378 72.5383 28.4856 71.2727 27.6691Z" fill="url(#paint1_linear_0_368)"/>
+<g id="paw">
+<path id="Vector 1602" d="M34.2771 67.4904L34.2776 67.4905C37.6495 67.7487 44.4498 68.2685 48.5282 60.0314C50.4932 56.0627 56.4292 55.5062 56.8197 50.406C57.0104 46.0971 52.0011 42.568 49.9323 41.3278C50.0624 39.6277 50.8543 35.4442 47.1828 32.5679C43.5113 29.6915 38.7101 31.9195 36.8799 33.4894C35.31 31.6594 32.04 29.6986 28.5098 31.1384C24.9795 32.5781 23.0191 35.8483 22.7588 39.2483C19.3587 38.988 15.649 42.4291 15.2802 47.2259C14.8881 52.3261 20.1845 54.3113 21.3261 57.9489C24.0754 66.7092 30.8752 67.2299 34.2771 67.4904Z" fill="url(#paint2_linear_0_368)"/>
+<ellipse id="Ellipse 430" cx="35.42" cy="52.1868" rx="5.11511" ry="6.82015" transform="rotate(-85.6223 35.42 52.1868)" fill="url(#paint3_radial_0_368)"/>
+<ellipse id="Ellipse 428" cx="22.994" cy="48.8858" rx="4.26259" ry="5.11511" transform="rotate(-31.6223 22.994 48.8858)" fill="url(#paint4_radial_0_368)"/>
+<ellipse id="Ellipse 426" cx="31.1087" cy="39.3406" rx="4.26259" ry="5.11511" transform="rotate(-13.6223 31.1087 39.3406)" fill="url(#paint5_radial_0_368)"/>
+<ellipse id="Ellipse 429" cx="4.26259" cy="5.11511" rx="4.26259" ry="5.11511" transform="matrix(-0.76179 -0.647824 -0.647824 0.76179 54.7655 49.6804)" fill="url(#paint6_radial_0_368)"/>
+<ellipse id="Ellipse 427" cx="4.26259" cy="5.11511" rx="4.26259" ry="5.11511" transform="matrix(-0.924694 -0.380711 -0.380711 0.924694 47.5236 37.0392)" fill="url(#paint7_radial_0_368)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_368" x1="35.4484" y1="44.5736" x2="-4.48402" y2="10.2356" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A3A9DC"/>
+<stop offset="1" stop-color="#E6E6FF"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_368" x1="94.9019" y1="104.928" x2="-20.2919" y2="24.6684" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A8ADDA"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+<stop offset="1" stop-color="#F4F4F8"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_368" x1="37.435" y1="30.7232" x2="34.6183" y2="67.5166" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFD9C6"/>
+<stop offset="1" stop-color="#FFB096"/>
+</linearGradient>
+<radialGradient id="paint3_radial_0_368" cx="0" cy="0" r="1" gradientTransform="matrix(6.73292 9.32616 -6.99462 8.97722 31.8037 47.8726)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint4_radial_0_368" cx="0" cy="0" r="1" gradientTransform="matrix(5.61076 6.99462 -5.82885 6.73292 19.9805 45.6502)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint5_radial_0_368" cx="0" cy="0" r="1" gradientTransform="matrix(5.61076 6.99462 -5.82885 6.73292 28.0951 36.105)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint6_radial_0_368" cx="0" cy="0" r="1" gradientTransform="matrix(5.61076 6.99462 -5.82885 6.73292 1.24904 1.87951)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+<radialGradient id="paint7_radial_0_368" cx="0" cy="0" r="1" gradientTransform="matrix(5.61076 6.99462 -5.82885 6.73292 1.24904 1.87951)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF8D67"/>
+<stop offset="1" stop-color="#FF5A23"/>
+</radialGradient>
+</defs>
+</svg>
