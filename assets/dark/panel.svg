@@ -1,0 +1,10 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="645.096" height="324.856" viewBox="0 0 645.096 324.856" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Rectangle 16" d="M1.16527 26.5585C-3.72249 12.7649 7.44494 -1.41041 21.9995 0.112748L627.25 63.4534C640.166 64.8052 648.349 77.9636 643.851 90.1464L578.476 267.178C575.844 274.308 569.38 279.316 561.819 280.085L122.946 324.753C113.816 325.682 105.234 320.248 102.169 311.598L1.16527 26.5585Z" fill="url(#paint0_radial_0_54)"/>
+<defs>
+<radialGradient id="paint0_radial_0_54" cx="0" cy="0" r="1" gradientTransform="matrix(340.425 472.493 -807.737 176.266 109.723 -123.598)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FEEFEA"/>
+<stop offset="0.476527" stop-color="#E6E4F5"/>
+<stop offset="1" stop-color="#CCD1FA"/>
+</radialGradient>
+</defs>
+</svg>
